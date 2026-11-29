@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "DemoAuto-Staff",
+      "enabled": true,
+      "security": "wpapsk",
+      "wpa_mode": "wpa2",
+      "wpa_enc": "ccmp",
+      "wpa3_support": false,
+      "wpa3_transition": true,
+      "x_passphrase": "****************",
+      "is_guest": false,
+      "networkconf_id": "n1",
+      "pmf_mode": "optional"
+    },
+    {
+      "name": "HarborPoint-Guest",
+      "enabled": true,
+      "security": "wpapsk",
+      "wpa_mode": "wpa2",
+      "wpa_enc": "ccmp",
+      "x_passphrase": "************",
+      "is_guest": true,
+      "l2_isolation": true,
+      "networkconf_id": "n3",
+      "pmf_mode": "optional"
+    }
+  ]
+}

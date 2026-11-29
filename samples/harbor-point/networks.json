@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "_id": "n1",
+      "name": "Default",
+      "purpose": "corporate",
+      "vlan_enabled": false,
+      "ip_subnet": "10.10.0.1/24"
+    },
+    {
+      "_id": "n2",
+      "name": "Cameras",
+      "purpose": "corporate",
+      "vlan_enabled": true,
+      "vlan": 20,
+      "ip_subnet": "10.10.20.1/24"
+    },
+    {
+      "_id": "n3",
+      "name": "Customer WiFi",
+      "purpose": "guest",
+      "vlan_enabled": true,
+      "vlan": 50,
+      "ip_subnet": "10.10.50.1/24"
+    },
+    {
+      "_id": "n4",
+      "name": "Internet 1",
+      "purpose": "wan"
+    }
+  ]
+}

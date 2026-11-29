@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "Server RDP",
+      "enabled": true,
+      "src": "any",
+      "dst_port": "3389",
+      "fwd": "192.168.1.20",
+      "fwd_port": "3389",
+      "proto": "tcp"
+    },
+    {
+      "name": "Camera NVR",
+      "enabled": true,
+      "src": "any",
+      "dst_port": "8443",
+      "fwd": "192.168.1.30",
+      "fwd_port": "443",
+      "proto": "tcp"
+    },
+    {
+      "name": "Old DMS link",
+      "enabled": false,
+      "src": "any",
+      "dst_port": "445",
+      "fwd": "192.168.1.21",
+      "fwd_port": "445",
+      "proto": "tcp"
+    }
+  ]
+}

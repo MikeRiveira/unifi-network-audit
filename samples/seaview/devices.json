@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "SV-Gateway",
+      "mac": "f4:e2:c6:00:01:01",
+      "model": "UXG-Lite",
+      "type": "ugw",
+      "version": "4.1.13",
+      "state": 1,
+      "adopted": true,
+      "upgradable": true,
+      "upgrade_to_firmware": "4.3.9",
+      "last_seen": 1795867160
+    },
+    {
+      "name": "SV-Switch-Parts",
+      "mac": "f4:e2:c6:00:01:02",
+      "model": "USW-Lite-16-POE",
+      "type": "usw",
+      "version": "7.1.26",
+      "state": 1,
+      "adopted": true,
+      "upgradable": false,
+      "last_seen": 1795867175
+    },
+    {
+      "name": "SV-AP-Lot",
+      "mac": "f4:e2:c6:00:01:03",
+      "model": "UAP-AC-M",
+      "type": "uap",
+      "version": "6.6.77",
+      "state": 0,
+      "adopted": true,
+      "upgradable": false,
+      "last_seen": 1794916800
+    },
+    {
+      "name": "",
+      "mac": "f4:e2:c6:00:01:04",
+      "model": "U6-Lite",
+      "type": "uap",
+      "version": "6.5.54",
+      "state": 2,
+      "adopted": false,
+      "last_seen": 1795867140
+    }
+  ]
+}

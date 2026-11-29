@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "HP-Gateway",
+      "mac": "f4:e2:c6:00:00:01",
+      "model": "UDMPRO",
+      "type": "udm",
+      "version": "4.3.9",
+      "state": 1,
+      "adopted": true,
+      "upgradable": false,
+      "last_seen": 1795867170
+    },
+    {
+      "name": "HP-Switch-Showroom",
+      "mac": "f4:e2:c6:00:00:02",
+      "model": "USW-24-POE",
+      "type": "usw",
+      "version": "7.1.26",
+      "state": 1,
+      "adopted": true,
+      "upgradable": false,
+      "last_seen": 1795867180
+    },
+    {
+      "name": "HP-AP-Showroom",
+      "mac": "f4:e2:c6:00:00:03",
+      "model": "U6-Pro",
+      "type": "uap",
+      "version": "6.6.77",
+      "state": 1,
+      "adopted": true,
+      "upgradable": true,
+      "upgrade_to_firmware": "6.7.31",
+      "last_seen": 1795867185
+    },
+    {
+      "name": "HP-AP-Service-Drive",
+      "mac": "f4:e2:c6:00:00:04",
+      "model": "U6-Mesh",
+      "type": "uap",
+      "version": "6.7.31",
+      "state": 1,
+      "adopted": true,
+      "upgradable": false,
+      "last_seen": 1795867188
+    }
+  ]
+}

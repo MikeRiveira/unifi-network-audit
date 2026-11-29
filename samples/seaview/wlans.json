@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "Seaview",
+      "enabled": true,
+      "security": "wpapsk",
+      "wpa_mode": "wpa2",
+      "wpa_enc": "ccmp",
+      "x_passphrase": "*********",
+      "is_guest": false,
+      "networkconf_id": "s1",
+      "pmf_mode": "disabled"
+    },
+    {
+      "name": "Seaview-Service-Tablets",
+      "enabled": true,
+      "security": "wpapsk",
+      "wpa_mode": "wpa1",
+      "wpa_enc": "tkip",
+      "x_passphrase": "**************",
+      "is_guest": false,
+      "networkconf_id": "s1"
+    },
+    {
+      "name": "Seaview Customers",
+      "enabled": true,
+      "security": "open",
+      "is_guest": true,
+      "l2_isolation": false,
+      "networkconf_id": "s1"
+    }
+  ]
+}

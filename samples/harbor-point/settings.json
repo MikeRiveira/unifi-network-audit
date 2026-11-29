@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "key": "usg",
+      "upnp_enabled": false
+    },
+    {
+      "key": "ips",
+      "ips_mode": "ips"
+    },
+    {
+      "key": "mgmt",
+      "x_ssh_enabled": false,
+      "auto_upgrade": true
+    }
+  ]
+}
