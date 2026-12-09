@@ -31,15 +31,15 @@ class FetchError(Exception):
     pass
 
 
-def mask_secrets(value):
+def scrub_x_fields(value):
     """Mask every string field whose name starts with x_ (UniFi's prefix for secrets: Wi-Fi and
     RADIUS passwords, PPPoE and VPN keys, device SSH passwords, adoption keys). Only the length
     is kept, which is all the audit needs; on/off flags such as x_ssh_enabled are left alone."""
     if isinstance(value, dict):
-        return {k: ("*" * len(v) if isinstance(k, str) and k.startswith("x_") and isinstance(v, str) else mask_secrets(v))
+        return {k: ("*" * len(v) if isinstance(k, str) and k.startswith("x_") and isinstance(v, str) else scrub_x_fields(v))
                 for k, v in value.items()}
     if isinstance(value, list):
-        return [mask_secrets(v) for v in value]
+        return [scrub_x_fields(v) for v in value]
     return value
 
 
@@ -100,7 +100,7 @@ def fetch_local(host: str, site: str, out: Path, transport: Transport, legacy: b
         except ValueError as e:
             raise FetchError(f"{endpoint} didn't return JSON (is this a UniFi console?)") from e
         # Keep only lengths, so passwords and keys never land on disk.
-        payload = mask_secrets(payload)
+        payload = scrub_x_fields(payload)
         path = out / FILES[key]
         path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         written.append(path.name)
