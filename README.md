@@ -75,7 +75,7 @@ unifiaudit audit sites
 
 - `--site` picks a site other than `default`, and `--legacy` works with a self-hosted Network application instead of UniFi OS.
 - Consoles use a self-signed certificate. Pass it with `--ca-file console.pem`, or use `--insecure` only on a network you trust.
-- **Wi-Fi passwords are masked before anything is saved.** The audit only needs their length.
+- **Passwords and keys are masked before anything is saved:** Wi-Fi and RADIUS passwords, PPPoE and VPN keys, device SSH passwords and every other `x_` secret field. The audit only needs their length.
 
 ### 3. From saved JSON
 
