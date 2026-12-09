@@ -31,6 +31,18 @@ class FetchError(Exception):
     pass
 
 
+def scrub_x_fields(value):
+    """Mask every string field whose name starts with x_ (UniFi's prefix for secrets: Wi-Fi and
+    RADIUS passwords, PPPoE and VPN keys, device SSH passwords, adoption keys). Only the length
+    is kept, which is all the audit needs; on/off flags such as x_ssh_enabled are left alone."""
+    if isinstance(value, dict):
+        return {k: ("*" * len(v) if isinstance(k, str) and k.startswith("x_") and isinstance(v, str) else scrub_x_fields(v))
+                for k, v in value.items()}
+    if isinstance(value, list):
+        return [scrub_x_fields(v) for v in value]
+    return value
+
+
 def ssl_context(ca_file: str | None = None, insecure: bool = False) -> ssl.SSLContext:
     if insecure:
         # Opt-in only, for consoles still on their factory self-signed certificate.
@@ -83,12 +95,12 @@ def fetch_local(host: str, site: str, out: Path, transport: Transport, legacy: b
         status, _, data = transport("GET", f"{api}/{endpoint}", request_headers, None)
         if status >= 400:
             raise FetchError(f"{endpoint} returned HTTP {status} (is the site name '{site}' right?)")
-        payload = json.loads(data)
-        if key == "wlans":
-            for wlan in payload.get("data", []):
-                # Keep only the length, so the Wi-Fi password never lands on disk.
-                if isinstance(wlan.get("x_passphrase"), str):
-                    wlan["x_passphrase"] = "*" * len(wlan["x_passphrase"])
+        try:
+            payload = json.loads(data)
+        except ValueError as e:
+            raise FetchError(f"{endpoint} didn't return JSON (is this a UniFi console?)") from e
+        # Keep only lengths, so passwords and keys never land on disk.
+        payload = scrub_x_fields(payload)
         path = out / FILES[key]
         path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         written.append(path.name)
@@ -109,13 +121,17 @@ def fetch_site_manager(transport: Transport, env: dict | None = None) -> list[di
             raise FetchError("Site Manager refused the API key")
         if status >= 400:
             raise FetchError(f"Site Manager returned HTTP {status}")
-        payload = json.loads(data)
+        try:
+            payload = json.loads(data)
+        except ValueError as e:
+            raise FetchError("Site Manager didn't return JSON") from e
         for host in payload.get("data", []):
             for device in host.get("devices", []):
                 devices.append({**device, "hostName": host.get("hostName", "")})
-        token = payload.get("nextToken")
-        if not token:
+        next_token = payload.get("nextToken")
+        if not next_token or next_token == token:  # a repeated token would loop forever
             return devices
+        token = next_token
 
 
 def site_manager_findings(devices: list[dict]) -> list[tuple[str, str, str, str]]:

@@ -80,3 +80,43 @@ def test_site_manager_needs_key():
         fetch_site_manager(lambda *a: (200, {}, b"{}"), env={})
     with pytest.raises(FetchError, match="refused"):
         fetch_site_manager(lambda *a: (401, {}, b"{}"), env={"UNIFI_API_KEY": "bad"})
+
+
+def test_every_secret_field_is_masked(tmp_path):
+    secrets = {
+        "networks": [{"name": "WAN", "x_wan_password": "pppoe-secret", "x_ipsec_pre_shared_key": "psk-secret"}],
+        "settings": [{"key": "mgmt", "x_ssh_enabled": True, "x_ssh_password": "ssh-secret"},
+                     {"key": "radius", "x_secret": "radius-secret"}],
+        "devices": [{"name": "AP", "x_authkey": "adopt-secret", "config_network": {"x_password": "nested-secret"}}],
+    }
+
+    def console(method, url, headers, body):
+        if url.endswith("/login"):
+            return 200, {}, b"{}"
+        key = next((k for k in secrets if url.endswith({"networks": "networkconf", "settings": "setting", "devices": "device"}[k])), None)
+        return 200, {}, json.dumps({"data": secrets.get(key, [])}).encode()
+
+    fetch_local("h", "default", tmp_path, console, env=ENV)
+    saved = "".join(p.read_text() for p in tmp_path.glob("*.json"))
+    for word in ("pppoe-secret", "psk-secret", "ssh-secret", "radius-secret", "adopt-secret", "nested-secret"):
+        assert word not in saved
+    assert '"x_ssh_enabled": true' in saved  # flags the audit reads are kept
+
+
+def test_non_json_response_is_a_clean_error(tmp_path):
+    def console(method, url, headers, body):
+        return (200, {}, b"{}") if url.endswith("/login") else (200, {}, b"<html>login page</html>")
+
+    with pytest.raises(FetchError, match="didn't return JSON"):
+        fetch_local("h", "default", tmp_path, console, env=ENV)
+
+
+def test_site_manager_stops_on_repeated_token():
+    calls = []
+
+    def transport(method, url, headers, body):
+        calls.append(url)
+        return 200, {}, json.dumps({"data": [], "nextToken": "same"}).encode()
+
+    assert fetch_site_manager(transport, env={"UNIFI_API_KEY": "k"}) == []
+    assert len(calls) == 2

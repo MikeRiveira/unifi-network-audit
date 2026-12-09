@@ -60,7 +60,7 @@ def cmd_fetch(args) -> int:
     except (FetchError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    print(f"saved {', '.join(written)} to {out}/ (Wi-Fi passwords masked)")
+    print(f"saved {', '.join(written)} to {out}/ (passwords and keys masked)")
     return 0
 
 

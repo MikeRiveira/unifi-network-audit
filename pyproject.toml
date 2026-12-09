@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unifiaudit"
-version = "1.0.0"
+version = "1.0.1"
 description = "Security and hygiene audit for UniFi networks: firmware, offline devices, Wi-Fi security, risky port forwards, UPnP and threat management."
 readme = "README.md"
 license = { text = "MIT" }
